@@ -21,7 +21,7 @@
   </div>
 </div>
 
-<div class="banner">
+<div class="banner" style="background-image:linear-gradient(135deg,rgba(0,0,0,.88),rgba(10,25,50,.8)),url(images/slide6.jpg);background-size:cover;background-position:center">
   <div class="wrap">
     <header>
       <h1>Assembly and Drawings (Coursework 2)</h1>
@@ -60,6 +60,19 @@
       <p>The brief also required an assembly drawing with a parts list, and tolerancing, surface finish symbols and manufacturing methods on the drawings.</p>
     </section>
     <section>
+      <h2>The parts and the assembly</h2>
+      <p>The assembly is a vice built from five modelled parts. Use the arrows (or the left and right keys) to step through each part and the finished assembly, shown in the isometric view.</p>
+      <div class="slideshow" id="parts-show" tabindex="0" aria-label="Slideshow of the five parts and the assembly">
+        <button class="ss-btn ss-prev" type="button" aria-label="Previous slide">&#10094;</button>
+        <figure class="ss-fig">
+          <img id="ss-img" src="images/slide1.jpg" alt="Part 1, modelled in SolidWorks">
+          <figcaption><span id="ss-cap">Part 1</span> <span class="ss-count" id="ss-count">1 / 6</span></figcaption>
+        </figure>
+        <button class="ss-btn ss-next" type="button" aria-label="Next slide">&#10095;</button>
+      </div>
+    </section>
+
+    <section>
       <h2>The three courseworks</h2>
       <ol>
         <li><a href="../technical-drawing/">Coursework 1: reverse engineering a part</a></li>
@@ -96,6 +109,30 @@
     <b>Yahia Ali</b> · Aerospace Engineering, Queen’s University Belfast · © 2026
   </div>
 </footer>
+
+<script>
+  (function () {
+    var caps = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Final assembly'];
+    var total = caps.length, i = 1;
+    var img = document.getElementById('ss-img');
+    var cap = document.getElementById('ss-cap');
+    var count = document.getElementById('ss-count');
+    var box = document.getElementById('parts-show');
+    function show(n) {
+      i = ((n - 1 + total) % total) + 1;
+      img.src = 'images/slide' + i + '.jpg';
+      img.alt = caps[i - 1] + ', modelled in SolidWorks';
+      cap.textContent = caps[i - 1];
+      count.textContent = i + ' / ' + total;
+    }
+    box.querySelector('.ss-prev').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('.ss-next').addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  })();
+</script>
 
 </body>
 </html>
