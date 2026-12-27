@@ -117,6 +117,19 @@
     </section>
 
     <section>
+      <h2>The 31 parts</h2>
+      <p>Each component of the engine was modelled as its own part in SolidWorks. Use the arrows (or the left and right keys) to step through all 31, captured in the isometric view.</p>
+      <div class="slideshow" id="parts-show" tabindex="0" aria-label="Slideshow of the 31 jet engine parts">
+        <button class="ss-btn ss-prev" type="button" aria-label="Previous part">&#10094;</button>
+        <figure class="ss-fig">
+          <img id="ss-img" src="images/parts/part01.jpg" alt="Part 1 of the jet engine, modelled in SolidWorks">
+          <figcaption><span id="ss-cap">Part 1</span> <span class="ss-count" id="ss-count">1 / 31</span></figcaption>
+        </figure>
+        <button class="ss-btn ss-next" type="button" aria-label="Next part">&#10095;</button>
+      </div>
+    </section>
+
+    <section>
       <h2>Results</h2>
       <p>I achieved over 90% in the module.</p>
     </section>
@@ -186,6 +199,31 @@
     btn.textContent = video.muted ? 'Sound on' : 'Sound off';
     btn.setAttribute('aria-pressed', String(!video.muted));
   });
+</script>
+
+<script>
+  (function () {
+    var total = 31, i = 1;
+    var img = document.getElementById('ss-img');
+    var cap = document.getElementById('ss-cap');
+    var count = document.getElementById('ss-count');
+    var box = document.getElementById('parts-show');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function show(n) {
+      i = ((n - 1 + total) % total) + 1;
+      img.src = 'images/parts/part' + pad(i) + '.jpg';
+      img.alt = 'Part ' + i + ' of the jet engine, modelled in SolidWorks';
+      cap.textContent = 'Part ' + i;
+      count.textContent = i + ' / ' + total;
+      var nx = new Image(); nx.src = 'images/parts/part' + pad(i % total + 1) + '.jpg';
+    }
+    box.querySelector('.ss-prev').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('.ss-next').addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  })();
 </script>
 
 </body>
