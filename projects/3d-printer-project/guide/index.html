@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ender 3 User Guide: A Beginner's Manual</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        h1 { margin: 0; font-size: 2.5em; }
+        h2 { color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 5px; margin-top: 40px; }
+        h3 { color: #34495e; margin-top: 25px; }
+        p, li { font-size: 1.1em; }
+        .image-container {
+            text-align: center;
+            margin: 15px 0 30px 0;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            max-height: 400px; 
+            object-fit: cover;
+        }
+        .caption {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 8px;
+        }
+        .step-box {
+            background: #fff;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .step-title {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 5px;
+        }
+        .troubleshooting-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+        }
+        .troubleshooting-table th, .troubleshooting-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .troubleshooting-table th {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        .troubleshooting-table img {
+            max-width: 150px; 
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .note {
+            background-color: #abe1f3;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .part-item {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .part-item img {
+            max-width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 3px;
+        }
+        .part-item p {
+            margin: 0;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+<p style="max-width:1000px;margin:12px auto;padding:0 20px;font-family:sans-serif"><a href="../">&larr; Back to project page</a></p>
+
+   <header>
+        <h1>Creality Ender 3: User Guide</h1>
+        <p>Your complete manual to building, setting up, and tuning your Ender-3 3D printer.</p>
+    </header>
+
+    <section id="assembly">
+        <h2>1. Printer Assembly and Initial Setup</h2>
+        <p>Building your Ender 3 carefully is the most important step for achieving high-quality prints. A square, rigid frame prevents printing artifacts like "Z-banding" and layer shifts.</p>
+        
+        <h3>Unboxing and Major Components</h3>
+        <p>Before beginning assembly, verify that you have all the necessary components and accessories included in the box. Here is a complete inventory of what you should have:</p>
+        
+        <h4 style="color: #2980b9; margin-top: 20px;">Main Parts</h4>
+        <div class="parts-grid">
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 234401.png" alt="Screen"><p>1. Screen</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 233527.png" alt="Base component"><p>2. Base component</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 233913.png" alt="Power supply module"><p>3. Power supply module</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 234218.png" alt="Z-axis passive block"><p>4. Z-axis passive block</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 234728.png" alt="Nozzle kit"><p>5. Nozzle kit</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 234956.png" alt="Extrusion kit"><p>6. Extrusion kit</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Creality-3D-Ender-5-X-Axis-passive-block-kit-200103308-23929.jpg" alt="X-axis passive block"><p>7. X-axis passive block</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000149.png" alt="Z-axis motor component"><p>8. Z-axis motor component</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000338.png" alt="Material barrel"><p>9. Material barrel</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000342.png" alt="Material rack"><p>10. Material rack</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000557.png" alt="2020 profile cover"><p>11. 2020 profile cover</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000651.png" alt="Z-axis profile (right)"><p>12. Z-axis profile (right)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000657.png" alt="Z-axis profile (left)"><p>13. Z-axis profile (left)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 001004.png" alt="Top gantry profile"><p>14. Top gantry profile</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-08 235925.png" alt="X-axis profile"><p>15. X-axis profile</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 000702.png" alt="T-type screw rod"><p>16. T-type screw rod</p></div>
+        </div>
+
+        <h4 style="color: #2980b9; margin-top: 30px;">Accessory Kit</h4>
+        <div class="parts-grid">
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="insert_photo_here.jpeg" alt="TF card and Card reader"><p>1. TF card & reader</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 154845.png" alt="Wrench kit"><p>2. Wrench kit</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="insert_photo_here.jpeg" alt="Screw driver"><p>3. Screw driver</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 154220.png" alt="Cutting plier"><p>4. Cutting plier</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 153457.png" alt="Nozzle cleaner"><p>5. Nozzle cleaner</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 154442.png" alt="Power cable"><p>6. Power cable</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 105602.png" alt="Blade"><p>7. Blade</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 184657.png" alt="Blue clip (small)"><p>8. Blue clip small (2 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 184734.png" alt="Nozzle"><p>9. Nozzle</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 154046.png" alt="Z-axis limit switch"><p>10. Z-axis limit switch</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 154616.png" alt="Cable ties"><p>11. Cable ties</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 185724.png" alt="Blue clip (big)"><p>12. Blue clip big</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="insert_photo_here.jpeg" alt="Filament"><p>13. Test Filament</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181044.png" alt="M5x8 screw"><p>14. M5x8 screw (4 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181137.png" alt="M4x20 screw"><p>15. M4x20 screw (2 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181235.png" alt="M4x16 screw with washer"><p>16. M4x16 screw/washer (5 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181329.png" alt="M5x45 screw with washer"><p>17. M5x45 screw/washer (5 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181430.png" alt="M5 nuts"><p>18. M5 nuts (2 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181523.png" alt="M4x18 flat head screw"><p>19. M4x18 flat screw (5 pc)</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 181601.png" alt="X-axis timing belt"><p>20. X-axis timing belt</p></div>
+            <div class="part-item"><img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-09 185941.png" alt="Pneumatic joint"><p>21. Pneumatic joint (2 pc)</p></div>
+        </div>
+
+
+        
+        <h3>Step-by-Step Assembly Instructions</h3>
+        
+        <div class="step-box">
+            <div class="step-title">Step 3.1: Assemble Z-axis profiles</div>
+            A. Install the Z-axis profile on the base component with four M5x45 socket head cap screws (with washers). 
+            B. Install the limit switch to the Z-axis left profile. <br>
+            
+           <STRONG> P.S.</STRONG> make sure that you dont flip the z-axis profiles.The left has two mounting holes for the power supply.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 161348.png" alt="Installing Z-axis uprights"><p>A.Mounting the profiles</p>
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 162006.png" alt="Installing Z-axis uprights"><p>B.installing the z-limit switch</p> </div>
+        <div class="step-box">
+            <div class="step-title">Step 3.2: Install screen and power supply components</div>
+             A. Secure the display fixing plate to the base assembly using two M5x8 screws and M4x16 screws. <br>
+             B. Fix the power supply behind the right profile of the Z-axis. Pre-lock it first with two M4x20 screws aligned with the holes and then tighten to secure it. <br>
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 162751.png" alt="Power supply and screen"><p>A.mounting screen</p>
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 162804.png" alt="Power supply and screen"><p>B. Mounting power supply</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.3: Install Z-axis motor component and T-type screw rod</div>
+            A. Mount the z-axis motor assembly to the z-axis left profile with M4x18 flat head screw<br>
+            B. insert the T8 screw rod in the z-axis motor and tighten the two screws with a 2.5 mm hexgon wrench.<br>
+            <strong>P.S Make sure that the T-8 screw rod is Fastend properly to the z-axis motor .</strong><br>
+        </div>
+        <div class="image-container">
+           <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 172004.png" alt="Z-axis motor and lead screw"><p>A. Mounting z-motor</p>
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-10 164928.png" alt="Z-axis motor and lead screw">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.4: Install the extrusion kit</div>
+            Fix the extrusion kit to the left end of the X-axis profile using two M4X16 screws with screws with washers. <br>
+            <STRONG>P.S. X-axis profile is shown in the diagramon the left. Pay attention to the position and direction of the large hole. </STRONG>
+            
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-11 134730.png" alt="Extrusion kit assembly">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.5: Install the X-axis timing belt</div>
+            Thread the X-axis timing belt through the XE-axis assembly. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 005100.png" alt="X-axis timing belt">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.6: Install the nozzle kit</div>
+            Slide the nozzle kit into the X-axis profile. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 211452.png" alt="Nozzle kit assembly">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.7: Install Z-axis passive block</div>
+            Fix the Z-axis passive block to the right end of the X-axis profile using two M4x16 screws. Snap the V-wheel into the V-slot of the X-profile. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 211800.png" alt="Z-axis passive block">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.8: Install X-axis passive block</div>
+            A. Snap the brass sleeve on the left side of the X-axis timing belt into the extruder back support plate. <br>
+            B. Fix the X-axis passive block to the X-axis profile (Be careful not to screw it down completely; make sure the X-axis passive block can slide along the X-axis profile). <br>
+            C. After winding the X-axis timing belt around the X-axis passive block, snap the brass sleeve at its right end into the extruder back support plate. 
+        </div>
+      
+        <div class="step-box">
+            <div class="step-title">Step 3.9: Install the X-axis kit and adjust tightness</div>
+            A. Fit the X-axis kit into the Z-axis profile, with the V-wheels on the left and right sides aligned with the slot in the profile and the T-rod nut aligned with the T-rod. <br>
+            B. Tighten the two retaining screws on the Z-axis passive block. <br>
+            C. Push the X-axis passive block to the right to tension the X-axis timing belt to the same state as the Y-axis timing belt, then tighten the set screw on the X-axis passive block. 
+        </div>
+        
+
+        <div class="step-box">
+            <div class="step-title">Step 3.10: Install the top gantry profile and profile cover</div>
+            A. Secure the top gantry profile to the top end of the gantry with four M5x25 screws. <br>
+            B. Attach the profile covers to the ends of the top gantry profile. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 005433.png" alt="Top extrusion and spool holder">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.11: Install the material rack and barrel</div>
+            A. Assemble the material rack and barrel. <br>
+            B. Thread the two M5x8 screws through the material rack and then screw on the M5 T-nuts (no need to screw down completely yet). <br>
+            C. Finally, fix those components to the top gantry profile. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 005631.png" alt="Material rack installation">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.12: Equipment Wiring</div>
+            A. Follow the yellow labels on the 6-pin (4 wires) ports to connect the X-axis, E-axis, and Z-axis stepper motors. <br>
+            B. Follow the yellow labels on the 3-pin (2 wires) ports to connect the X-axis and Z-axis limit switches. <br>
+            C. Connect the mainboard power cable. <br>
+            D. Connect the display cable. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 005946.png" alt="Wiring the printer">
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3.13: Install the Teflon Tube</div>
+            Secure the PTFE tube into the pneumatic couplers. 
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-13 at 6.25.10 PM.jpeg" alt="Teflon tube installation">
+        </div>
+
+        
+    </section>
+
+  <section id="bed-leveling">
+        <h2>2. Bed Leveling and First Layer</h2>
+        <p>A perfectly level bed is the absolute most important factor for a successful 3D print. Follow these steps to ensure your nozzle is at the correct height across the entire build plate.</p>
+
+        <div class="step-box">
+            <div class="step-title">Step 1: Auto Home</div>
+            Navigate to <strong>Motion → Auto Home</strong> on the LCD screen. Wait for the nozzle to move to the home position at the left/front of the platform.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.51 PM.jpeg" alt="LCD Menu Auto Home">
+            <div class="caption">Selecting Auto Home from the Prepare menu.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 2: Disable Steppers</div>
+            Select <strong>Motor Off</strong>. This allows you to move the print head and the heated bed freely by hand to reach all four corners.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.51 PM - Copy.jpeg" alt="LCD Menu Disable Steppers">
+            <div class="caption">Disabling steppers to allow manual movement.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3: The Paper Test</div>
+            Move the nozzle to the front/left leveling screw and adjust the platform height by turning the large knob underneath. Slide a piece of A4 paper (standard printer paper) between the nozzle and the bed; adjust until the nozzle lightly scratches the paper when moved.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="leveling_step3_photo.jpeg" alt="Adjusting leveling knob with paper">
+            <div class="caption">Using a piece of paper to gauge the correct nozzle distance.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 4: Check All Corners</div>
+            Move the nozzle manually to the remaining three corners and repeat the paper adjustment for each. Ensure the nozzle height is consistent at all four points.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="leveling_step4_photo.jpeg" alt="Checking other corners">
+            <div class="caption">Moving the nozzle to the back corners for adjustment.</div>
+        </div>
+
+        <h3>Understanding Your First Layer</h3>
+        <p>The "squish" of the first layer tells you if your bed is truly level. Watch the first layer as it prints and look for these signs:</p>
+
+        <div class="step-box">
+            <div class="step-title">Nozzle Too High (Appearance of Under-Extrusion)</div>
+            If the nozzle is too far from the bed, the filament will look like round cylinders rather than flat lines. This often causes poor adhesion, gaps between the lines, and the print may easily peel off the bed.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="nozzle_too_high_photo.jpeg" alt="First layer gaps">
+            <div class="caption">The nozzle is too high; lines are not touching and may not stick.</div>
+        </div>
+
+        <div class="step-box" style="border-left-color: #f39c12;">
+            <div class="step-title" style="color: #f39c12;">Nozzle Too Low (Appearance of Over-Extrusion)</div>
+            If the nozzle is too close, it will "scar" the plastic, pushing it out to the sides into rough ridges. This can look like over-extrusion because the plastic is being squeezed too much, often appearing translucent or very thin.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-02 at 1.10.43 PM (1).jpeg" alt="First layer scarring">
+            <div class="caption">The nozzle is too low; the surface is rough and the layer is too thin.</div>
+        </div>
+
+        <div class="step-box" style="border-left-color: #3498db;">
+            <div class="step-title" style="color: #3498db;">Correct Nozzle Height (The Perfect Squish)</div>
+            The perfect first layer has lines that are slightly flattened and perfectly fused together with no gaps and a smooth surface.
+
+
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 011444.png" alt="Leveling Summary Diagram">
+            <div class="caption">Reference guide for optimal nozzle height: Too High (Top), Perfect (Middle), Too Low (Bottom).</div>
+        </div>
+    </section>
+    
+   <section id="lcd-screen">
+        <h2>3. Navigating the LCD Screen</h2>
+        <p>The Ender 3 relies on a simple LCD interface and a rotary knob for all machine operations, calibrations, and file selections.</p>
+
+        <div class="step-box">
+            <div class="step-title">The Control Knob</div>
+            Everything is controlled by the single knob next to the screen. <strong>Rotate</strong> the knob clockwise or counter-clockwise to scroll through menu lists or increase/decrease values. <strong>Press</strong> the knob inward like a button to click and confirm your selection.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src= "WhatsApp Image 2026-03-27 at 1.05.06 AM.jpeg" alt="Ender 3 Info Screen">
+            <div class="caption">The knob is used to control gui</div>
+        </div>
+        <div class="step-box">
+            <div class="step-title">The Info Screen (Main Status)</div>
+            When the printer is idle or printing, the Info Screen shows critical data:
+            <ul>
+                <li><strong>Temperatures:</strong> Shows current and target temperatures for both the Nozzle and the Heated Bed.</li>
+                <li><strong>Coordinates:</strong> Displays the current X, Y, and Z physical locations of the print head.</li>
+                <li><strong>Print Progress:</strong> A visual percentage bar and elapsed time tracker while a print is running.</li>
+            </ul>
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.10 AM.jpeg" alt="Ender 3 Info Screen">
+            <div class="caption">The primary Info Screen displaying temperatures and coordinates.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Understanding the Main Menu</div>
+            Click the knob once from the Info Screen to enter the Main Menu . Here are the most important folders:
+            <ul>
+                <li><strong>Prepare:</strong> Used before printing to "Auto Home" the print head or "Disable Steppers".</li>
+                <li><strong>Control:</strong> Used for core machine settings like precise Temperatures or Motion settings.</li>
+                <li><strong>Print from TF / Print from Media:</strong> Select this folder to browse the files on your inserted MicroSD card. Simply scroll to the `.gcode` file you want to print and click to start.</li>
+            </ul>
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.07 AM.jpeg" alt="Ender 3 Main Menu">
+            <div class="caption">Navigating the main menu to prepare for a print.</div>
+        </div>
+    </section>
+  
+
+    <section id="filament">
+        <h2>4. Loading and Changing Filament</h2>
+        <p>Whether you are setting up your printer for the first time or swapping colors, changing the filament requires heating the hotend to melt the plastic.</p>
+
+        <div class="step-box">
+            <div class="step-title">Step 1: Heat the Nozzle</div>
+            Using the LCD screen, navigate to <strong>change filament > Preheat PLA</strong> (or manually set the nozzle temperature to 200°C under Control > Temperature). Wait for the nozzle to reach the target temperature. <strong>Never try to pull filament from a cold nozzle!</strong>
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.07 AM (1).jpeg" alt=""><br>
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.50 PM (7).jpeg" alt="Heating the nozzle">
+            <div class="caption">Heating the printer before changing filament.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 2: Remove the Old Filament</div>
+            Once the nozzle reaches 200°C, squeeze the plastic lever on the extruder arm. Gently push the filament <em>in</em> about 1cm to melt and clear any clogs, then swiftly pull it all the way out of the Bowden tube.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="insert_remove_filament_photo.jpeg" alt="Removing old filament">
+            <div class="caption">Squeezing the extruder arm to release and remove the filament.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3: Prepare and Insert the New Filament</div>
+            Use your flush cutters to snip the end of the new filament at a sharp 45-degree angle. This helps it bypass the internal edges of the extruder mechanism. Squeeze the extruder lever, feed the filament through the gears, into the white PTFE tube, and push it all the way down until you see the new color melting and extruding out of the nozzle.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="insert_load_filament_photo.jpeg" alt="Loading new filament">
+            <div class="caption">Cutting the filament at an angle makes insertion much easier.</div>
+        </div>
+    </section>
+<section id="finding-models">
+        <h2>5.Finding and Downloading 3D Models</h2>
+        <p>Before you can print, you need a digital 3D model. You don't always have to design your own; there are massive online communities where designers share their work for free.</p>
+
+        <h3>Popular 3D Model Repositories</h3>
+        <div class="parts-grid">
+            <div class="part-item">
+                <img onerror="this.style.display=\'none\'" src="thingiverse-logo.webp" alt="Thingiverse">
+                <p><strong>Thingiverse</strong></p>
+                <p style="font-size: 0.8em; font-weight: normal;">The largest library of free 3D models in the world.</p>
+            </div>
+            <div class="part-item">
+                <img onerror="this.style.display=\'none\'" src="printables_400x400.webp" alt="Printables">
+                <p><strong>Printables</strong></p>
+                <p style="font-size: 0.8em; font-weight: normal;">High-quality models with a great user interface and rewards.</p>
+            </div>
+            <div class="part-item">
+                <img onerror="this.style.display=\'none\'" src="Screenshot_1.png" alt="Cults3D">
+                <p><strong>Cults 3D</strong></p>
+                <p style="font-size: 0.8em; font-weight: normal;">A mix of high-end professional free and paid models.</p>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>Pro Tip:</strong> Always check the <strong>"Comments"</strong> or <strong>"Makes"</strong> section on these sites. Other users will often post photos of their prints and share the specific settings they used to get a successful result on their 3-d printer.
+        </div>
+
+        <h3>Appropriate File Formats</h3>
+        <p>When downloading models, you will encounter different file types. Your <strong>Slicer (Cura)</strong> can read several, but the following are the most common:</p>
+
+        <div class="step-box">
+            <div class="step-title">1. .STL (Standard Tessellation Language)</div>
+            This is the "universal language" of 3D printing. 99% of the files you download will be in this format. it describes only the surface geometry of the object.
+        </div>
+        
+        <div class="step-box" style="border-left-color: #3498db;">
+            <div class="step-title" style="color: #3498db;">2. .3MF (3D Manufacturing Format)</div>
+            A newer, modern format that is more efficient than STL. It can store extra information like the specific printer settings, materials, and colors used by the designer.
+        </div>
+
+        <div class="step-box" style="border-left-color: #f39c12;">
+            <div class="step-title" style="color: #f39c12;">3. .OBJ (Object File)</div>
+            Commonly used in 3D modeling and animation. While Cura can open these, they are less common for simple functional 3D printing than STLs.
+        </div>
+
+    <section id="slicing">
+        <h2>6. Slicing with UltiMaker Cura</h2>
+        <p>A 3D printer cannot read 3D models directly. You must use a "Slicer" like UltiMaker Cura to translate your 3D model (.STL) into movement instructions (.GCODE) for the printer. Cura is an excellent choice for beginners due to its visual simplicity and built-in profiles.</p>
+
+        <h3>Step-by-Step Cura Setup</h3>
+        
+        <div class="step-box">
+            <div class="step-title">Step 1: Download and Install Cura</div>
+            Download the free UltiMaker Cura software directly from the <a href="https://ultimaker.com/software/ultimaker-cura/" target="_blank">official UltiMaker website</a>. Run the downloaded installer for your operating system (Windows, Mac, or Linux) and follow the prompts. Once installed, open the program to begin the initial setup wizard.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-15 232959.png" alt="Cura Welcome Screen">
+            <div class="caption">The Cura welcome screen upon first launch.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 2: Add Your Printer Profile</div>
+            You need to tell Cura which printer you are using. Click "Add a non-networked printer." Scroll down the manufacturer list to <strong>Creality3D</strong>, expand the folder, and select <strong>Creality Ender-3</strong>. This loads the perfect default machine settings so you don't have to guess.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015026.png" alt="Adding Ender 3 to Cura">
+             <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015044.png" alt="Adding Ender 3 to Cura">
+            <div class="caption">Selecting the Creality Ender-3 profile from the non-networked printer list.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3: Import Your 3D Model</div>
+            Click the folder icon in the top left corner to import your 3D model (usually an .STL file). Once imported, you can use the tools on the left side of the screen to Move, Scale, or Rotate the model to fit perfectly on the virtual build plate.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015348.png" alt="Model loaded on Cura build plate">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015402.png" alt="Model loaded on Cura build plate">
+            <div class="caption">A 3D model loaded and positioned on the virtual build plate.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 4: Configure Basic Settings</div>
+            Click the settings bar in the top right to open the print profile menu. For a standard PLA print, ensure the following are set:
+            <ul>
+                <li><strong>Profile (Layer Height):</strong> 0.20mm (Standard Quality)</li>
+                <li><strong>Infill:</strong> 15% to 20% (Grid or Cubic pattern)</li>
+                <li><strong>Support:</strong> Check the box to "Generate Support" if your model has steep overhangs.</li>
+                <li><strong>Adhesion:</strong> Select "Skirt" or "Brim" to help the print stick to the bed.</li>
+            </ul>
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015601.png" alt="Cura Settings Panel">
+            <div class="caption">Adjusting the core settings like layer height and infill.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 5: Slice and Export G-Code</div>
+            Once your settings are dialed in, click the big blue <strong>Slice</strong> button in the bottom right corner. Cura will calculate the toolpath and give you a time and material estimate. Click <strong>Save to Disk</strong> (or Save to Removable Drive if your SD card is inserted) to save your finalized .GCODE file. Take this SD card to your printer to begin!
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015824.png" alt="Cura Slice Preview and Export">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-12 015838.png" alt="Cura Slice Preview and Export">
+            <div class="caption">Slicing complete! Review the print time estimate and click Save to Disk.</div>
+        </div>
+    </section>
+<section id="e-step-calibration">
+        <h2>7.Extruder Calibration (E-Steps)</h2>
+        <p>Correcting your E-Steps ensures that your printer's software instructions match the physical movement of the filament. If you ask for 100mm and get less, your prints will have gaps (under-extrusion).</p>
+
+        <div class="step-box">
+            <div class="step-title">Step 1: Measuring the Deviation</div>
+            1. Mark your filament at 120mm from the extruder intake.<br>
+            2. Use the LCD to extrude 100mm of plastic (<strong>Control > Move Axis > Extruder</strong>).<br>
+            3. Measure the distance from the intake to your mark. Subtract this from 120mm to find your <strong>Actual Extruded Distance</strong>.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.14 AM.jpeg" alt="Measuring actual extrusion with calipers">
+            <div class="caption">In this measurement, the physical distance moved was <strong>97.1mm</strong>.</div>
+        </div>
+
+        <div class="step-box" style="border-left-color: #3498db;">
+            <div class="step-title" style="color: #3498db;">Step 2: Note Current Settings</div>
+            Find your current <strong>E-steps/mm</strong> in the <strong>Configuration > Advanced Settings</strong> menu.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.19 AM (2).jpeg" alt="LCD Advanced Settings showing 95.3">
+            <div class="caption">The printer is currently set to <strong>95.3 steps/mm</strong>.</div>
+        </div>
+
+        <div class="note">
+            <strong>The Correct Calibration Formula:</strong><br
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 145835.png" alt="LCD Advanced Settings showing 95.3">
+        </div>
+        <div class="step-box" style="border-left-color: #27ae60;">
+            <div class="step-title" style="color: #27ae60;">Step 3: Update and Store</div>
+            1. Update the E-steps value on your screen to <strong>98.15</strong> (or 98.2).<br>
+            2. Select <strong>Store Settings</strong> in the menu to save this to the printer's memory.
+        </div>
+    </section>
+<section id="printing-procedure">
+        <h2>8. Starting Your First Print</h2>
+        <p>Once your file is ready on the TF card, follow these steps to begin the printing process on your Ender 3.</p>
+
+        <div class="step-box">
+            <div class="step-title">Step 1: Insert and Initialize TF Card</div>
+            Insert the TF card into the slot on the front of the printer. On the LCD menu, navigate to and select <strong>Init. TF-Card</strong> to ensure the card is recognized.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-02 at 1.10.43 PM.jpeg" alt="Inserting TF card">
+            <div class="caption">Inserting the card and initializing it through the LCD menu.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 2: Select File from TF</div>
+            Select <strong>Print from TF</strong> from the main menu. Scroll through the file list and click the knob on your specific `.gcode` file to start the print.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="insert_print_select_photo.jpeg" alt="Selecting file to print">
+            <div class="caption">Selecting the desired print file from the card's directory.</div>
+        </div>
+
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="image_b783e4.jpg" alt="Full Printing Workflow Diagram">
+            <div class="caption">Visual summary of the slicing and printing workflow.</div>
+        </div>
+  
+    <section id="tuning">
+        <h2>9. Achieving High-Quality Prints (Tuning)</h2>
+        <p>To get the best possible quality out of your filament, you need to tune your temperatures and run calibration tests.</p>
+        
+        <div class="note">
+            <strong>Standard PLA Settings:</strong><br>
+            Nozzle Temperature: 200°C - 210°C<br>
+            Bed Temperature: 50°C - 60°C<br>
+            Cooling Fan: 100% (after the first layer)
+        </div>
+  </section>
+   <h3>Installing the CalibrationShapes reborn plugin</h3>
+        <p>To access advanced calibration prints directly within Cura, you can install the CalibrationShapes reborn plugin from the UltiMaker Marketplace.</p>
+
+        <div class="step-box">
+            <div class="step-title">Step 1: Open the Marketplace</div>
+            In the top right corner of the Cura interface, click on the Marketplace button. This will open a window featuring various plugins and material profiles.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 214148.png" alt="Cura Marketplace Button">
+            <div class="caption">Locating the Marketplace button in the Cura header.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 2: Search for Calibration Shapes</div>
+            Once the Marketplace window opens, use the search bar in the top right of that window to type <strong>"CalibrationShapes reborn"</strong>.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 214340.png" alt="Searching for extension">
+            <div class="caption">Searching the marketplace for the plugin.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 3: Install the Plugin</div>
+            Select the <strong>CalibrationShapes reborn</strong> plugin from the search results and click the <strong>Install</strong> button. You can also view the plugin details directly on the <a href="https://marketplace.ultimaker.com/app/cura/plugins/SlasheeTheCow/CalibrationShapesReborn" target="_blank">UltiMaker Marketplace</a>. You will be prompted to accept a license agreement before the installation begins.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 214040.png" alt="Installing the plugin">
+            <div class="caption">Clicking Install and accepting the terms.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">Step 4: Restart Cura</div>
+            After the installation is complete, a prompt will appear stating that you must restart Cura for the changes to take effect. Click <strong>Quit Cura</strong> and then reopen the software.
+        </div>
+       
+
+        <div class="step-box">
+            <div class="step-title">Step 5: Accessing the Shapes</div>
+            Once restarted, you can find your new calibration models by navigating to <strong>Extensions → CalibrationShapesReborn</strong> in the top menu bar.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 214459.png" alt="Accessing extension menu">
+            <div class="caption">Finding the calibration parts in the Extensions menu.</div>
+        </div>
+        <h3>Calibration Prints</h3>
+        <p>We recommend running these two specific tests when tuning a new material:</p>
+
+        <div class="step-box">
+            <div class="step-title">1. Temperature Tower</div>
+            This print changes the nozzle temperature every few layers. You interpret the results by looking for the section with the least stringing and best bridging, then set your slicer to that exact temperature.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.08 AM.jpeg" alt="Temperature Tower Calibration">
+            <div class="caption">Finding the optimal printing temperature to reduce stringing.</div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-title">2. Calibration Cube (20x20x20mm)</div>
+            Prints a small, fast cube. Use digital calipers to measure the X, Y, and Z axes. If the cube measures 19.8mm instead of exactly 20mm, you know you need to adjust your flow rate or e-steps in the printer's menu.
+        </div>
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.10 AM (2).jpeg" alt="20mm Calibration Cube">
+            <div class="caption">Measuring a calibration cube with calipers to check dimensional accuracy.</div>
+        </div>
+    </section>
+    <section id="speed-flow">
+        <h2>11. The Relationship Between Speed and Flow</h2>
+        <p>In 3D printing, there is a physical limit to how much plastic you can extrude. Increasing your print speed without adjusting your flow rate (or temperature) is the most common cause of print failure in advanced users.</p>
+
+        <div class="step-box">
+            <div class="step-title">Increasing Motor Speed (Print Speed)</div>
+            As you increase the speed (e.g., from 50 mm/s to 100 mm/s), the motors move the nozzle across the bed faster. While this reduces print time, it also:
+            <ul>
+                <li><strong>Increases Vibrations:</strong> High speeds can cause "ghosting" or "ringing," where faint echoes of corners appear on flat surfaces.</li>
+                <li><strong>Reduces Layer Adhesion:</strong> The nozzle has less time to "fuse" the new plastic to the layer below.</li>
+                <li><strong>Demands Higher Flow:</strong> The extruder must work much harder to keep up with the fast-moving head.</li>
+            </ul>
+        </div>
+
+        <div class="step-box" style="border-left-color: #f39c12;">
+            <div class="step-title" style="color: #f39c12;">Increasing Material Flow Rate</div>
+            Flow rate (or "Extrusion Multiplier") tells the printer to push more or less plastic. 
+            <ul>
+                <li><strong>If Flow is too low for your Speed:</strong> You will see "under-extrusion," resulting in thin, weak lines and gaps in the print.</li>
+                <li><strong>If Flow is too high:</strong> You will see "over-extrusion," where excess plastic creates messy ridges and ruins dimensional accuracy.</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>The "Volumetric Limit" Rule:</strong><br>
+           <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="Screenshot 2026-04-16 145835.png" alt="20mm Calibration Cube">
+
+        </div>
+        </div>
+
+
+        <h3>Finding the Balance</h3>
+        <p>To print faster successfully, follow these steps:</p>
+        <ol>
+            <li><strong>Calibrate E-Steps:</strong> Ensure your extruder is physically moving the exact amount of filament requested.</li>
+            <li><strong>Increase Temperature:</strong> If you want to print faster, increase your nozzle temp by 5-10°C to help the plastic melt faster.</li>
+            <li><strong>Run a Flow Test:</strong> Use the <em>Flow Test</em> in the Calibration Shapes menu to find the perfect extrusion percentage for your specific filament.</li>
+        </ol>
+    </section>
+    <section id="print-removal">
+        <h2>Post-Print: Model Removal</h2>
+        <p>The final step of the printing process is as critical as the first. Removing a part incorrectly can lead to mechanical strain on the gantry or surface damage to the build plate.</p>
+
+        <div class="step-box">
+            <div class="step-title">1. Thermal Contraction Period</div>
+            Do not attempt to remove the print immediately after completion. Allow the heated bed to cool to below <strong>30°C</strong>. 
+            <br><br>
+            <div class="note">
+                <strong>Engineering Note:</strong> This utilizes the <em>Coefficient of Thermal Expansion</em>. As the bed and the plastic cool at different rates, the physical bond between them weakens, often causing the print to "self-release" with an audible pop.
+            </div>
+        </div>
+
+        <div class="step-box" style="border-left-color: var(--accent-blue);">
+            <div class="step-title" style="color: var(--accent-blue);">2. Using the Removal Tool (Scraper)</div>
+            If the print remains adhered after cooling, use the metal scraper provided in your kit. 
+            <ul>
+                <li>Place the blade flat against the bed surface.</li>
+                <li>Apply gentle, steady horizontal pressure to a corner of the model.</li>
+                <li><strong>Safety:</strong> Always push the blade away from your body and keep your free hand clear of the blade's path.</li>
+            </ul>
+        </div>
+
+        <div class="image-container">
+            <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.50 PM (1).jpeg" alt="Safely removing a 3D print" style="width:100%; max-width:500px; display:block; margin:auto;">
+            <div class="caption">Slide the tool parallel to the bed to avoid scratching the build surface.</div>
+        </div>
+
+        <div class="step-box" style="border-left-color: #27ae60;">
+            <div class="step-title" style="color: #27ae60;">3. Surface Preparation</div>
+            Once the part is removed, clear any leftover "brim" or "skirt" lines. Wipe the bed with **Isopropyl Alcohol (IPA)** while it is cool to remove oils from your hands, ensuring the chemical bond for your next print is not compromised.
+        </div>
+    </section>
+<section id="calibration-shapes">
+        <h2>Advanced Calibration Guide</h2>
+        <p>Using the <strong>CalibrationShapes</strong> plugin, you can generate specific models to diagnose and fix issues.</p>
+        
+        <table class="troubleshooting-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Calibration Print</th>
+                    <th style="width: 25%;">Visual Reference</th>
+                    <th>Issue Identification</th>
+                    <th>Practical Solution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Calibration Cube</strong></td>
+                    <td><img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.12 AM.jpeg" alt="Calibration Cube"></td>
+                    <td>Dimensions are not exactly 20mm in X, Y, or Z.</td>
+                    <td>Calibrate E-Steps or adjust "Flow %" in Cura.</td>
+                </tr>
+                <tr>
+                    <td><strong>Layer Adhesion Test</strong></td>
+                    <td><img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.50 PM (5).jpeg" alt="Layer Adhesion"></td>
+                    <td>The print snaps easily between layers (delamination).</td>
+                    <td>Increase nozzle temperature or reduce cooling fan speed.</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Dimensional Accuracy</strong></td>
+                    <td><img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.49 PM.jpeg" alt="Accuracy Test"></td>
+                    <td>Internal parts don't fit into external holes.</td>
+                    <td>Adjust "Horizontal Expansion" in Cura settings.</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Hole Test</strong></td>
+                    <td><img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.49 PM (1).jpeg" alt="Hole Test"></td>
+                    <td>Circles are oval-shaped or undersized.</td>
+                    <td>Tighten X and Y belts; check for flat spots on rollers.</td>
+                </tr>
+               
+               
+            </tbody>
+        </table>
+    </section>
+    <section id="troubleshooting">
+        <h2>12. Troubleshooting Common Issues</h2>
+        <table class="troubleshooting-table">
+            <thead>
+                <tr>
+                    <th>Issue</th>
+                    <th>Visual Example</th>
+                    <th>Likely Cause</th>
+                    <th>Practical Solution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Print not sticking to the bed</strong></td>
+                    <td>
+                        <img onerror="this.style.display=\'none\'" src="insert_adhesion_issue_photo.jpeg" alt="Poor Bed Adhesion">
+                    </td>
+                    <td>Nozzle too far from bed; bed is dirty.</td>
+                    <td>Re-level the bed using the paper method. Clean the bed surface with Isopropyl Alcohol (IPA) and a microfiber cloth.</td>
+                </tr>
+                <tr>
+                    <td><strong>Stringing (cobwebs)</strong></td>
+                    <td>
+                        <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-03-27 at 1.05.21 AM.jpeg" alt="Stringing between parts">
+                    </td>
+                    <td>Retraction distance too low; printing temperature is too high.</td>
+                    <td>Increase retraction distance in your slicer (typically 5mm - 6.5mm for Ender 3). Lower nozzle temperature by 5°C.</td>
+                </tr>
+                <tr>
+                    <td><strong>Under-extrusion (gaps/clicking)</strong></td>
+                    <td>
+                        <img onerror="this.style.display=\'none\'" src="WhatsApp Image 2026-04-15 at 11.52.49 PM (1).jpeg" alt="Under-extrusion gaps">
+                    </td>
+                    <td>Partial nozzle clog; slipping plastic extruder arm.</td>
+                    <td>Heat the nozzle to 220°C and manually push filament through to clear the clog. Check the plastic extruder tensioner arm for hidden cracks.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p style="text-align: center; margin-top: 50px; color: #7f8c8d; font-size: 0.9em;">
+            Yahia Ali 40502000, Marwan Shetta 40475570, Youssef 40466721
+        </p>
+    </footer>
+
+</body>
+</html>
