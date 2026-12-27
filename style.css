@@ -255,3 +255,8 @@ html{scroll-padding-top:76px}
   .thumb{transition:none}
   .project:hover .thumb{transform:none}
 }
+
+
+/* Skill groups on the home page */
+.skill-group{margin:36px 0 4px;padding-bottom:6px;font-size:1.05rem;letter-spacing:.02em;color:#10224b;border-bottom:2px solid #d1d3df}
+.skill-group:first-of-type{margin-top:8px}
