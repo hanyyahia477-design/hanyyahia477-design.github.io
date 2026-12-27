@@ -41,7 +41,7 @@
   <main>
     <section>
       <h2>Overview</h2>
-      <p>For the final part of Engineering Design Projects we were each given an Ender 3 3D printer and asked to write a user guide for a complete beginner. The guide had to help someone build the printer, set it up, print safely and reliably, and get high-quality results. I submitted it in April 2026 with its supporting files.</p>
+      <p>For Engineering Design Projects our team of three was given an Ender 3 3D printer and asked to write a user guide for a complete beginner. The guide had to help someone build the printer, set it up, print safely and reliably, and get high-quality results. The guide is a web page that uses photos and screenshots taken while working with the printer and with Cura. It was submitted in April 2026 with its supporting files.</p>
     </section>
 
     <section>
@@ -50,17 +50,42 @@
     </section>
 
     <section>
-      <h2>Requirements</h2>
+      <h2>Requirements and how the guide met them</h2>
       <div class="scroll">
         <table>
-          <tr><th>Section the brief required</th><th>What the guide had to cover</th></tr>
-          <tr><td>Printer assembly and initial setup</td><td>Unboxing and identifying components, building the frame and moving parts, belt tension, connecting motors, limit switches and power safely, and first power-on and safety checks.</td></tr>
-          <tr><td>First-time configuration</td><td>Manual bed levelling, nozzle height and Z-offset, loading filament, and navigating the printer menu, explaining why each step matters.</td></tr>
-          <tr><td>Printing basics</td><td>Slicing overview, transferring files by SD card or USB, starting, monitoring and stopping a print, and removing prints safely.</td></tr>
-          <tr><td>Achieving high-quality prints</td><td>Nozzle and bed temperatures for the chosen material, layer height, print speed and cooling, and at least two calibration or tuning prints with how to read the results.</td></tr>
-          <tr><td>Troubleshooting</td><td>Common problems, their likely causes and practical fixes.</td></tr>
+          <tr><th>Section the brief required</th><th>What the guide includes</th></tr>
+          <tr><td>Printer assembly and initial setup</td><td>An inventory of the main parts and the accessory kit, then 13 numbered assembly steps from the Z-axis profiles to the PTFE tube, with notes on part orientation and wiring.</td></tr>
+          <tr><td>First-time configuration</td><td>Bed levelling with the paper test at all four corners, how to read a first layer that is too high, too low or correct, a tour of the LCD menu and knob, and loading and changing filament with the nozzle heated to 200&nbsp;&deg;C.</td></tr>
+          <tr><td>Printing basics</td><td>Where to find models and which file types to use (STL, 3MF, OBJ), slicing in UltiMaker Cura from adding the Ender 3 profile to exporting G-code, starting a print from the TF card, and removing a print after the bed cools below 30&nbsp;&deg;C.</td></tr>
+          <tr><td>Achieving high-quality prints</td><td>Standard PLA settings (nozzle 200&ndash;210&nbsp;&deg;C, bed 50&ndash;60&nbsp;&deg;C), extruder E-steps calibration with a worked example, installing the CalibrationShapes plugin, a temperature tower and a 20&nbsp;mm calibration cube, a table of calibration prints with fixes, and a section on speed versus flow.</td></tr>
+          <tr><td>Troubleshooting</td><td>A table of common problems (print not sticking, stringing, under-extrusion) with likely causes and practical fixes.</td></tr>
         </table>
       </div>
+    </section>
+
+    <section>
+      <h2>From the guide</h2>
+      <figure>
+        <img src="images/temperature-tower.jpg" alt="A purple temperature tower being printed on the Ender 3 bed" style="max-width:460px;width:100%">
+        <figcaption>A temperature tower printed on our Ender 3, used to find the best nozzle temperature.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/calibration-cube.jpg" alt="Digital calipers measuring a purple calibration cube at 20.2 millimetres" style="max-width:460px;width:100%">
+        <figcaption>Measuring a 20&nbsp;mm calibration cube with calipers to check dimensional accuracy.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/first-layer.jpg" alt="First layer test on the textured Ender 3 bed showing scarring from a nozzle set too low" style="max-width:460px;width:100%">
+        <figcaption>A first layer printed with the nozzle too low, used in the guide to show how to read the result.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/ptfe-tube.jpg" alt="Hands fitting the white PTFE tube into the extruder coupler" style="max-width:360px;width:100%">
+        <figcaption>Fitting the PTFE tube, the last of the 13 assembly steps.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What I learned</h2>
+      <p>Writing for a complete beginner meant explaining each step in plain language and backing it with a photo or screenshot. Bed levelling, E-steps calibration and the temperature tower showed me how much print quality depends on a few measured settings. Some assembly diagrams in the guide come from the manufacturer&rsquo;s manual; the calibration photos and Cura screenshots are our own.</p>
     </section>
   </main>
 </div>
