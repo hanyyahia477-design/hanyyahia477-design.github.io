@@ -260,3 +260,13 @@ html{scroll-padding-top:76px}
 /* Skill groups on the home page */
 .skill-group{margin:36px 0 4px;padding-bottom:6px;font-size:1.05rem;letter-spacing:.02em;color:#10224b;border-bottom:2px solid #d1d3df}
 .skill-group:first-of-type{margin-top:8px}
+
+
+/* Project tabs */
+.tablist{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:8px 0 0;flex-wrap:wrap}
+.tab{appearance:none;background:var(--soft);color:var(--muted);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 20px;margin-bottom:-2px;font:500 1rem var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);border-color:var(--line);border-top:3px solid var(--accent);border-bottom:2px solid var(--bg);font-weight:600}
+.tabpanel{padding-top:4px}
+.tabpanel[hidden]{display:none}
+.tab-note{margin:14px 0 0;color:var(--muted);font-size:.95rem}

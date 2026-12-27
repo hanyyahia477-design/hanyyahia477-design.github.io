@@ -74,8 +74,14 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <h3 class="skill-group">CAD and design (SolidWorks)</h3>
+      <div class="tabs" id="project-tabs">
+        <div class="tablist" role="tablist" aria-label="Project categories">
+          <button class="tab" role="tab" id="tab-cad" aria-controls="panel-cad" aria-selected="true" tabindex="0" type="button">CAD and design</button>
+          <button class="tab" role="tab" id="tab-mfg" aria-controls="panel-mfg" aria-selected="false" tabindex="-1" type="button">Manufacturing</button>
+          <button class="tab" role="tab" id="tab-mat" aria-controls="panel-mat" aria-selected="false" tabindex="-1" type="button">Materials and design</button>
+        </div>
 
+        <div class="tabpanel" role="tabpanel" id="panel-cad" aria-labelledby="tab-cad" tabindex="0">
       <article class="project">
         <div class="thumb-wrap">
           <img class="thumb" src="projects/L01-jet-engine/images/Untitled Project 2.png" alt="SolidWorks render of the L-01 jet engine">
@@ -105,9 +111,9 @@
           <span class="tags">SolidWorks</span>
         </div>
       </article>
+        </div>
 
-      <h3 class="skill-group">Manufacturing (CAM, CNC, 3D printing)</h3>
-
+        <div class="tabpanel" role="tabpanel" id="panel-mfg" aria-labelledby="tab-mfg" tabindex="0">
       <article class="project no-photo">
         <div class="info">
           <h3><a href="projects/cam-cnc-programming/">CAM Programming for CNC Milling</a></h3>
@@ -123,9 +129,9 @@
           <span class="tags">3D printing</span>
         </div>
       </article>
+        </div>
 
-      <h3 class="skill-group">Materials and engineering design</h3>
-
+        <div class="tabpanel" role="tabpanel" id="panel-mat" aria-labelledby="tab-mat" tabindex="0">
       <article class="project">
         <div class="thumb-wrap">
           <img class="thumb" src="projects/lunchbox-poster/images/poster-preview.jpg" alt="Lunchbox poster preview">
@@ -136,6 +142,9 @@
           <span class="tags">Materials · Manufacturing</span>
         </div>
       </article>
+        </div>
+
+      </div>
 
       <!-- To add another project, copy the whole <article> block above, paste it here,
            and change the folder name, title, text and tags.
@@ -197,6 +206,37 @@
     <b>Yahia Ali</b> · Aerospace Engineering, Queen’s University Belfast · © 2026
   </div>
 </footer>
+
+<script>
+  // Project tabs: arrow keys move between tabs, Home/End jump to first/last
+  (function () {
+    var box = document.getElementById('project-tabs');
+    if (!box) return;
+    box.classList.add('js');
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); show(n, true); }
+      });
+    });
+    show(tabs[0]);
+  })();
+</script>
 
 </body>
 </html>
