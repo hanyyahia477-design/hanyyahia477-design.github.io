@@ -21,7 +21,7 @@
   </div>
 </div>
 
-<div class="banner">
+<div class="banner" style="background-image:linear-gradient(135deg,rgba(0,0,0,.88),rgba(10,25,50,.8)),url(media/cam-complete.jpg);background-size:cover;background-position:center">
   <div class="wrap">
     <header>
       <h1>CAM Programming for CNC Milling</h1>
@@ -46,6 +46,35 @@
     <section>
       <h2>The brief</h2>
       <p>The assignment was individual. Students received a SolidWorks model, added the CAM operations needed to machine it on a CNC mill, and answered numerical questions on machining calculations. It was submitted as a single Pack and Go ZIP and was worth 30% of the module mark.</p>
+    </section>
+
+    <section>
+      <h2>The machining simulation</h2>
+      <p>The SolidWorks CAM toolpath simulation shows the programmed tool cutting the stock held in the vice. The video below is a short sequence of frames from that simulation, from the raw stock to the finished part, and the photos show key moments.</p>
+      <figure class="video">
+        <video controls muted loop playsinline preload="metadata" poster="media/cam-setup.jpg" style="aspect-ratio:680/556;max-width:680px;margin:0 auto" aria-label="SolidWorks CAM toolpath simulation of the milling operations">
+          <source src="media/cam-simulation.mp4" type="video/mp4">
+        </video>
+        <figcaption>Frames from the SolidWorks CAM toolpath simulation, from stock to finished part.</figcaption>
+      </figure>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start">
+        <figure>
+          <img src="media/cam-setup.jpg" alt="Stock held in the vice at the start of the CAM simulation">
+          <figcaption>Setup: the stock held in the vice before cutting.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/cam-roughing.jpg" alt="The tool removing material during the milling simulation">
+          <figcaption>Cutting: the tool removing material from the stock.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/cam-finishing.jpg" alt="The tool making a later pass in the CAM simulation">
+          <figcaption>A later pass on the machined face.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/cam-complete.jpg" alt="The machined part at the end of the CAM simulation">
+          <figcaption>The machined part at the end of the simulation.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section>
