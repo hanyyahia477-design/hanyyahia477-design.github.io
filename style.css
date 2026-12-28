@@ -1,9 +1,7 @@
 :root{
+  color-scheme:light;
   --bg:#ffffff; --ink:#14213d; --muted:#667085; --line:#e4e7ec; --soft:#f6f8fa; --accent:#d9480f;
   --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0e1621; --ink:#e8edf3; --muted:#98a4b5; --line:#233044; --soft:#131e2c; --accent:#ff8a4c}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
